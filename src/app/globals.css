@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #030712;
+  --color-foreground: #f0f9ff;
+
+  --color-neon-blue: #3b82f6;
+  --color-neon-purple: #a855f7;
+  --color-neon-cyan: #22d3ee;
+  --color-neon-pink: #ec4899;
+  --color-neon-green: #10b981;
+
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+  --color-glass-bg: rgba(3, 7, 18, 0.6);
+
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "Fira Code", monospace;
+
+  /* Custom animations */
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.5; filter: blur(8px); }
+    50% { opacity: 1; filter: blur(12px); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes gradient-x {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes gradient-y {
+    0%, 100% { background-position: 50% 0%; }
+    50% { background-position: 50% 100%; }
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
+
+@layer base {
+  :root {
+    --background: 224 71% 4%;
+    --foreground: 210 40% 98%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    @apply antialiased selection:bg-neon-blue/30;
+    overflow-x: hidden;
+    font-feature-settings: "liga" 1, "calt" 1; /* Enable ligatures for better typography */
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #030712;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1f2937;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3b82f6;
+  }
+
+  /* Typography improvements */
+  h1 {
+    @apply font-bold tracking-tight;
+  }
+
+  h2 {
+    @apply font-bold tracking-tight;
+  }
+
+  h3 {
+    @apply font-semibold tracking-tight;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--color-glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--color-glass-border);
+    @apply shadow-2xl;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    @apply transition-all duration-300 hover:border-neon-blue/50 hover:bg-white/[0.05];
+  }
+
+  .neon-glow-blue {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+  }
+
+  .neon-glow-purple {
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+  }
+
+  .neon-glow-cyan {
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.5);
+  }
+
+  .neon-glow-pink {
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.5);
+  }
+
+  .neon-glow-green {
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+  }
+
+  .text-neon-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  .terminal-text {
+    @apply font-mono text-sm leading-relaxed;
+  }
+
+  .gradient-text {
+    background: linear-gradient(90deg, var(--color-neon-blue), var(--color-neon-purple), var(--color-neon-cyan));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-x 3s linear infinite;
+  }
+
+  .gradient-bg {
+    background: linear-gradient(90deg, var(--color-neon-blue), var(--color-neon-purple), var(--color-neon-cyan));
+    background-size: 200% auto;
+    animation: gradient-x 3s linear infinite;
+  }
+
+  .floating {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .spin-slow {
+    animation: spin-slow 20s linear infinite;
+  }
+
+  .pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Improved typography classes */
+  .typography-display {
+    @apply text-5xl md:text-7xl font-bold tracking-tight;
+  }
+
+  .typography-heading {
+    @apply text-3xl md:text-4xl font-bold tracking-tight;
+  }
+
+  .typography-subheading {
+    @apply text-xl md:text-2xl font-semibold tracking-tight;
+  }
+
+  .typography-body {
+    @apply text-base md:text-lg leading-relaxed;
+  }
+
+  .typography-small {
+    @apply text-sm leading-relaxed;
+  }
+
+  .typography-mono {
+    @apply font-mono text-sm leading-relaxed;
+  }
+
+  /* Spacing improvements */
+  .spacing-section {
+    @apply py-20 md:py-28;
+  }
+
+  .spacing-container {
+    @apply px-4 md:px-6 max-w-7xl mx-auto;
+  }
+
+  .spacing-card {
+    @apply p-6 md:p-8;
+  }
+}
