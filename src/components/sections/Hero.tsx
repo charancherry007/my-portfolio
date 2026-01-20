@@ -130,6 +130,7 @@ export default function Hero() {
                     <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
+                        onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
                         className="group relative px-6 py-3 bg-gradient-to-r from-neon-blue to-neon-purple text-white font-semibold rounded-lg overflow-hidden transition-all hover:neon-glow-blue shadow-lg"
                     >
                         <span className="relative z-10 flex items-center gap-2">
@@ -187,10 +188,10 @@ export default function Hero() {
                 <div className="p-6 font-mono text-sm">
                     <p className="text-green-400">{`$ npx charan-bio --full`}</p>
                     <p className="text-gray-300 mt-2">
-                        <span className="text-neon-blue">expertise:</span> {`["Playwright", "Selenium", "TOSCA", "API Testing"]`}
+                        <span className="text-neon-blue">expertise:</span> {`["Playwright", "Selenium", "TOSCA", "RestAssured PI Testing"]`}
                     </p>
                     <p className="text-gray-300">
-                        <span className="text-neon-purple">projects:</span> {`["TestPilot", "Vault App", "E-Comm Framework"]`}
+                        <span className="text-neon-purple">projects:</span> {`["Salesforce TWD","E-Commerce Application Automation","Salescore API Automation","Mobile Automation"]`}
                     </p>
                     <p className="text-gray-300">
                         <span className="text-neon-cyan">philosophy:</span> {`"Quality is not tested in - it is engineered."`}

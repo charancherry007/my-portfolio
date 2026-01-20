@@ -1,9 +1,49 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Github, Globe, Cpu, Lock } from "lucide-react";
+import { Github, Globe, Cpu, Lock, Zap, Smartphone, Database } from "lucide-react";
 
 const projects = [
+    {
+        title: "Selenium Java TestNG Automation Framework",
+        status: "Core Tool",
+        description: "Enterprise-grade Selenium Java + TestNG framework with Allure reporting and CI/CD integration. Optimized for high-volume regression testing in retail.",
+        tech: ["Java", "Selenium", "TestNG", "Maven", "Allure"],
+        icon: <Globe className="w-6 h-6 text-neon-cyan" />,
+        github: "https://github.com/charancherry007",
+        features: ["CI/CD Ready", "Auto Reporting", "Multi-Browser"],
+        color: "from-neon-cyan to-teal-400"
+    },
+    {
+        title: "Playwright Automation Suite",
+        status: "Scalable",
+        description: "Modern web automation suite using Playwright with JavaScript. Features include POM, auto-waiting, and cross-browser testing for high-performance apps.",
+        tech: ["Playwright", "JavaScript", "Node.js", "GitHub Actions"],
+        icon: <Zap className="w-6 h-6 text-neon-blue" />,
+        github: "https://github.com/charancherry007",
+        features: ["POM Design", "Auto-Waiting", "Cross-Browser"],
+        color: "from-blue-600 to-cyan-500"
+    },
+    {
+        title: "RestAssured API Testing",
+        status: "Robust",
+        description: "Comprehensive API automation framework using RestAssured and Java. Implements JSON schema validation and data-driven testing for RESTful services.",
+        tech: ["Java", "RestAssured", "Maven", "JSON Schema"],
+        icon: <Cpu className="w-6 h-6 text-neon-purple" />,
+        github: "https://github.com/charancherry007",
+        features: ["JSON Validation", "Data-Driven", "RESTful API"],
+        color: "from-purple-600 to-pink-500"
+    },
+    {
+        title: "Appium Mobile Automation",
+        status: "Cross-Platform",
+        description: "Advanced mobile automation framework using Appium and Java. Supporting both Android and iOS platforms with a unified codebase and POM design.",
+        tech: ["Appium", "Java", "Android", "iOS", "Maven"],
+        icon: <Smartphone className="w-6 h-6 text-emerald-400" />,
+        github: "https://github.com/charancherry007",
+        features: ["Android & iOS", "Unified Code", "Device Cloud"],
+        color: "from-green-600 to-emerald-500"
+    },
     {
         title: "TestPilot",
         status: "Ongoing",
@@ -25,20 +65,40 @@ const projects = [
         color: "from-neon-purple to-neon-pink"
     },
     {
-        title: "E-Comm Automation Framework",
-        status: "Core Tool",
-        description: "Enterprise-grade Selenium Java + TestNG framework with Allure reporting and CI/CD integration. Optimized for high-volume regression testing in retail.",
-        tech: ["Java", "Selenium", "TestNG", "Maven", "Allure"],
-        icon: <Globe className="w-6 h-6 text-neon-cyan" />,
+        title: "Tosca Enterprise Automation",
+        status: "No-Code",
+        description: "Enterprise-grade model-based test automation using Tricentis Tosca. Covering end-to-end testing across Web, API, and Database layers.",
+        tech: ["TOSCA", "Web", "API", "Database", "AS1/AS2"],
+        icon: <Database className="w-6 h-6 text-orange-400" />,
         github: "https://github.com/charancherry007",
-        features: ["CI/CD Ready", "Auto Reporting", "Multi-Browser"],
-        color: "from-neon-cyan to-teal-400"
+        features: ["Model-Based", "API & DB", "E2E Testing"],
+        color: "from-orange-500 to-red-500"
+    },
+    {
+        title: "TestComplete Web Suite",
+        status: "Scripted",
+        description: "Robust web automation framework using TestComplete with VBScript. Optimized for dynamic web applications with powerful object recognition.",
+        tech: ["TestComplete", "VBScript", "Web", "Reporting"],
+        icon: <Globe className="w-6 h-6 text-indigo-400" />,
+        github: "https://github.com/charancherry007",
+        features: ["VBScript", "Object Spy", "Record & Play"],
+        color: "from-indigo-500 to-blue-700"
+    },
+    {
+        title: "Postman API Workspace",
+        status: "Testing",
+        description: "Comprehensive API testing workspace using Postman. Includes automated collection runs with Newman and environment-specific configurations.",
+        tech: ["Postman", "Newman", "JavaScript", "JSON"],
+        icon: <Zap className="w-6 h-6 text-orange-300" />,
+        github: "https://github.com/charancherry007",
+        features: ["Collections", "Env Sync", "Newman CLI"],
+        color: "from-orange-600 to-yellow-500"
     }
 ];
 
 export default function FeaturedProjects() {
     return (
-        <section className="spacing-section relative">
+        <section id="projects" className="spacing-section relative">
             <div className="spacing-container">
                 <div className="flex flex-col md:flex-row items-baseline justify-between mb-16 gap-4">
                     <motion.div
@@ -54,13 +114,16 @@ export default function FeaturedProjects() {
                             Featured Work<span className="text-neon-cyan">_</span>
                         </h3>
                     </motion.div>
-                    <motion.button
+                    <motion.a
+                        href="https://github.com/charancherry007"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="text-gray-500 hover:text-neon-cyan transition-colors font-mono text-sm underline decoration-gray-500/30 underline-offset-8"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                     >
                         view_all_repositories()
-                    </motion.button>
+                    </motion.a>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -94,7 +157,7 @@ export default function FeaturedProjects() {
                                     {project.title}
                                 </motion.h4>
 
-                                <p className="text-gray-400 text-sm mb-8 leading-relaxed line-clamp-3 typography-body">
+                                <p className="text-gray-400 text-[13px] mb-8 leading-relaxed typography-body">
                                     {project.description}
                                 </p>
 
